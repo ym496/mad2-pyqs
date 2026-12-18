@@ -19,6 +19,6 @@ Previous year questions for **Modern Application Development II**, organized by 
 
 Maintained by [ym496](https://github.com/ym496).
 
-If you notice any discrepancy or issue, feel free to send a PM on [Discourse](https://discourse.onlinedegree.iitm.ac.in/u/ym496/summary) or open an issue on GitHub.
+If you notice any discrepancy or issue, feel free to send a PM on [Discourse](https://discourse.onlinedegree.iitm.ac.in/u/ym496/summary) or open an issue on [GitHub](https://github.com/ym496/mad2-pyqs).
 
 Thank you!
