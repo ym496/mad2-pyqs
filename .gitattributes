@@ -1,1 +1,2 @@
-*.md linguist-detectable=true
+docs/.vitepress/**/*.vue linguist-documentation=false
+docs/**/*.md linguist-documentation=false linguist-detectable=true
