@@ -1168,3 +1168,1171 @@ What will be logged in the console ?
 ::: details Answer
 `A` — `2 3`
 :::
+
+---
+
+## Q32 <Badge type="info" text="Quiz 1 · 26 Oct 2025" />
+
+Consider the below JavaScript program:
+
+```js
+const globalVar = 50;
+
+const object1 = {
+  globalVar: 100,
+  method1: function() {
+    console.log(globalVar, this.globalVar);
+    return () => {
+      console.log(globalVar, this.globalVar);
+    }
+  }
+}
+
+const object2 = {
+  globalVar: 200,
+  method2: () => {
+    console.log(globalVar, this.globalVar);
+    return function() {
+      console.log(globalVar, this.globalVar);
+    }
+  }
+}
+
+const fn1 = object1.method1();
+fn1();
+const fn2 = object2.method2();
+fn2();
+```
+
+What will be the output of the above program on the browser's console, if executed?
+
+- **A.**
+  ```text
+  50 100
+  50 100
+  50 undefined
+  50 undefined
+  ```
+- **B.**
+  ```text
+  50 100
+  50 100
+  50 undefined
+  50 200
+  ```
+- **C.**
+  ```text
+  100 50
+  100 50
+  200 50
+  200 50
+  ```
+- **D.**
+  ```text
+  50 100
+  50 100
+  50 undefined
+  50 this
+  ```
+
+::: details Answer
+`A`
+:::
+
+---
+
+## Q33 <Badge type="info" text="Quiz 1 · 26 Oct 2025" />
+
+Consider the following JavaScript code:
+
+```js
+class Region {
+  constructor(region) {
+    this.region = region;
+  }
+  describe() {
+    return `${this.region} is a region.`;
+  }
+}
+
+class Country extends Region {
+  constructor(region, name) {
+    super(region);
+    this.name = name;
+  }
+  describe() {
+    return `${this.name} is in ${this.region}.`;
+  }
+}
+
+let r = new Region("Asia");
+let c = new Country("Europe", "Germany");
+let f = c.describe;
+```
+
+Which of the following statements are **true**?
+
+- **A.** Calling `r.describe()` prints `"Asia is a region."`
+- **B.** Calling `c.describe()` prints `"Germany is in Europe."`
+- **C.** Calling `f()` directly will still print `"Germany is in Europe."`
+- **D.** The `Country` class overrides both the **constructor** and the `describe()` method from `Region`.
+- **E.** The call to `super(region)` inside `Country`'s constructor is **not required** to initialize `this.region`.
+
+::: details Answer
+`A, B, D`
+:::
+
+---
+
+## Q34 <Badge type="info" text="Quiz 1 · 26 Oct 2025" />
+
+Consider the following JavaScript function definitions. Which of the following will correctly return the product of three numbers and handle the case where any parameter is `undefined` by treating it as `1`?
+
+- **A.**
+  ```js
+  let multiply = (a, b, c) => {
+    a = a || 1;
+    b = b || 1;
+    c = c || 1;
+    return a * b * c;
+  }
+  ```
+- **B.**
+  ```js
+  function multiply(a = 1, b = 1, c = 1) {
+    return a * b * c;
+  }
+  ```
+- **C.**
+  ```js
+  let multiply = (a, b, c) => {
+    return (a ?? 1) * (b ?? 1) * (c ?? 1);
+  }
+  ```
+- **D.**
+  ```js
+  const multiply = function(a, b, c) {
+    if(a === undefined) a = 1;
+    if(b === undefined) b = 1;
+    if(c === undefined) c = 1;
+    a * b * c;
+  }
+  ```
+
+::: details Answer
+`B, C`
+:::
+
+---
+
+## Q35 <Badge type="info" text="Quiz 1 · 13 Jul 2025" />
+
+Consider the following code.
+
+```js
+const arr = [1, 2, 3];
+const result = arr.map(function(item, index) {
+  return this[index] * item;
+}, [10, 20, 30]);
+console.log(result);
+```
+
+What will be the output?
+
+- **A.** `[1, 2, 3]`
+- **B.** `[10, 40, 90]`
+- **C.** `[10, 20, 30]`
+- **D.** `[NaN, NaN, NaN]`
+
+::: details Answer
+`B` — `[10, 40, 90]`
+:::
+
+---
+
+## Q36 <Badge type="info" text="Quiz 1 · 13 Jul 2025" />
+
+Consider the following JavaScript code to answer the below question:
+
+```js
+const grandParent = {
+  username: 'GrandParent',
+  getName: function () {
+    return this.username;
+  },
+  parent: {
+    username: 'Parent',
+    getName: function () {
+      return this.username;
+    },
+    child: {
+      username: 'Child',
+      getNameArrow: () => {
+        return this.username;
+      },
+      getNameFunc: function () {
+        return this.username;
+      }
+    }
+  }
+};
+
+console.log("A: " + grandParent.getName());
+console.log("B: " + grandParent.parent.getName());
+console.log("C: " + grandParent.parent.child.getNameFunc());
+console.log("D: " + grandParent.parent.child.getNameArrow());
+```
+
+What will be the result of all the `console.log` after execution of the above code?
+
+- **A.**
+  ```text
+  A: GrandParent
+  B: Parent
+  C: Child
+  D: Reference Error
+  ```
+- **B.**
+  ```text
+  A: GrandParent
+  B: Parent
+  C: undefined
+  D: Child
+  ```
+- **C.**
+  ```text
+  A: GrandParent
+  B: GrandParent
+  C: Parent
+  D: GrandParent
+  ```
+- **D.**
+  ```text
+  A: GrandParent
+  B: Parent
+  C: Child
+  D: undefined
+  ```
+
+::: details Answer
+`D`
+:::
+
+---
+
+## Q37 <Badge type="info" text="Quiz 1 · 13 Jul 2025" />
+
+Consider the following JavaScript code snippet:
+
+```js
+var globalScore = 25;
+
+const player1 = {
+  score: 150,
+  getScore: function() {
+    return this.score;
+  },
+  displayScore: function(bonus) {
+    return this.score + (bonus || 0);
+  }
+};
+
+const player2 = { score: 200 };
+const player3 = { score: 75 };
+
+const method1 = player1.getScore;
+const method2 = player1.getScore.bind(player2);
+const method3 = player1.displayScore.bind(player3);
+
+console.log(method1());
+console.log(method2());
+console.log(method3(50));
+console.log(method3.call(player1, 25));
+```
+
+What will be the output of the above JavaScript code?
+
+- **A.** `undefined, 200, 125, 175`
+- **B.** `25, 200, 125, 175`
+- **C.** `150, 200, 125, 100`
+- **D.** `25, 200, 125, 100`
+- **E.** `undefined, 200, 125, 100`
+
+::: details Answer
+`E` — `undefined, 200, 125, 100`
+:::
+
+---
+
+## Q38 <Badge type="info" text="Quiz 1 · 13 Jul 2025" />
+
+Consider the following JavaScript code to answer the below question:
+
+```js
+function normalFunc() {
+  console.log(this.constructor.name);
+}
+
+const arrowFunc = () => {
+  console.log(this.constructor.name);
+};
+
+const objj = {
+  name: 'Test',
+  normalMethod: normalFunc,
+  arrowMethod: arrowFunc,
+  outer: function () {
+    return () => {
+      console.log(this.name);
+    };
+  }
+};
+
+const inner = objj.outer();
+
+objj.normalMethod();
+objj.arrowMethod();
+inner();
+new arrowFunc();
+```
+
+Which of the following statements is/are TRUE?
+
+- **A.** `obj.normalMethod()` prints `"Object"`
+- **B.** `obj.arrowMethod()` prints `"Window"` or throws an error in strict mode
+- **C.** `inner()` prints `"Test"`
+- **D.** `new arrowFunc()` throws an error because arrow functions cannot be used as constructors
+
+::: details Answer
+`A, B, C, D`
+:::
+
+---
+
+## Q39 <Badge type="info" text="Quiz 1 · 23 Feb 2025" />
+
+Consider the following JavaScript code snippet shown below.
+
+```js
+let length = 5;
+
+function countLen(item){
+    console.log(this.length);
+}
+
+const data = [countLen, "Apple", length]
+
+data[0]('Script')
+```
+
+What will be output on browser's console for the above JavaScript code?
+
+- **A.** `6`
+- **B.** `5`
+- **C.** `4`
+- **D.** `3`
+
+::: details Answer
+`D` — `3`
+:::
+
+---
+
+## Q40 <Badge type="info" text="Quiz 1 · 23 Feb 2025" />
+
+Consider the following JavaScript code snippet shown below.
+
+```js
+var value = 50;
+
+const mainObj = {
+  value: 42,
+  getValue: function() {
+    return this.value;
+  }
+};
+
+const nextObj = {
+  value: 100
+};
+
+const getValue1 = mainObj.getValue.bind()(nextObj);
+const getValue2 = mainObj.getValue.bind(nextObj)();
+
+console.log(getValue1);
+console.log(getValue2);
+```
+
+What will be output on browser's console for the above JavaScript code?
+
+- **A.**
+  ```text
+  50
+  100
+  ```
+- **B.**
+  ```text
+  42
+  50
+  ```
+- **C.**
+  ```text
+  100
+  100
+  ```
+- **D.**
+  ```text
+  undefined
+  100
+  ```
+- **E.**
+  ```text
+  undefined
+  50
+  ```
+
+::: details Answer
+`D` — `undefined` / `100`
+:::
+
+---
+
+## Q41 <Badge type="info" text="Quiz 1 · 23 Feb 2025" />
+
+Consider the following JavaScript code:
+
+```js
+let Tree = {
+    name: "Oak",
+    size: 5,
+    description: function (size) {
+        return `A ${this.size > 10 ? 'large' : 'medium'} ${this.name} tree.`;
+    }
+}
+
+const willow = {
+    name: 'Willow'
+};
+
+const returnedString = Tree.description.call(willow, 15);
+
+console.log(returnedString)
+```
+
+What will be the output of the code?
+
+- **A.** `A large Oak tree`
+- **B.** `A medium Oak tree`
+- **C.** `A large Willow tree`
+- **D.** `A medium Willow tree`
+
+::: details Answer
+`D` — `A medium Willow tree`
+:::
+
+---
+
+## Q42 <Badge type="info" text="Quiz 1 · 23 Feb 2025" />
+
+Consider the following JavaScript Code.
+
+```js
+class Person {
+  constructor(name) {
+    this.name = name;
+  }
+
+  greet() {
+    console.log(`Hello, my name is ${this.name}`);
+  }
+
+  static identify() {
+    console.log("I am a Person class");
+  }
+}
+
+const john = new Person("John");
+```
+
+Which of the following expression(s) will cause an error?
+
+- **A.** `john.greet();`
+- **B.** `Person.greet();`
+- **C.** `john.identify();`
+- **D.** `Person.identify();`
+- **E.** `console.log(john.name);`
+
+::: details Answer
+`B, C`
+:::
+
+---
+
+## Q43 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the below JavaScript program.
+
+```js
+const obj = { a: 1, b: 2 };
+const { a, ...rest } = obj;
+console.log(a, rest);
+```
+
+What will be the output of the above program?
+
+- **A.** `Error`
+- **B.** `{ a: 1, b: 2 } undefined`
+- **C.** `{ a: 1, b: 2 } { a: 1, b: 2 }`
+- **D.** `1 undefined`
+- **E.** `1 { b: 2 }`
+
+::: details Answer
+`E` — `1 { b: 2 }`
+:::
+
+---
+
+## Q44 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the following JavaScript code.
+
+```js
+function translateToEmoji(msg, dictionary, cb) {
+  const translated = msg
+    .split(' ')
+    .map(word => dictionary[word] || word);
+  cb(translated.join(' '));
+}
+
+translateToEmoji('i love code',
+  { heart: '❤️', code: '💻' },
+  result => console.log(result));
+```
+
+What's logged?
+
+- **A.** `"i love code"`
+- **B.** `"i ❤️ 💻"`
+- **C.** `"undefined undefined undefined"`
+- **D.** `"i love 💻"`
+
+::: details Answer
+`D` — `"i love 💻"`
+:::
+
+---
+
+## Q45 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the below JavaScript program.
+
+```js
+function main() {
+  var count = 0;
+  function increment(num = count++) {
+    count += num;
+  }
+  increment();
+  increment(2);
+  increment();
+  console.log(count);
+}
+main();
+```
+
+What will be the output of the above program?
+
+- **A.** `3`
+- **B.** `4`
+- **C.** `7`
+- **D.** `8`
+- **E.** `6`
+
+::: details Answer
+`C` — `7`
+:::
+
+---
+
+## Q46 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the JavaScript code snippet below.
+
+```js
+const movies = [
+  { title: 'Inception', rating: 8.8 },
+  { title: 'Interstellar', rating: 8.6 },
+  { title: 'Dunkirk', rating: 7.9 }
+];
+
+const summaries = movies.map(({ title, rating }) => `${title} has a rating of ${rating}`);
+
+summaries.forEach((summary, index) => {
+  const delay = 1000 - (index * 200);
+
+  setTimeout(() => {
+    console.log(summary);
+  }, delay);
+});
+```
+
+What will be logged to the console?
+
+- **A.**
+  ```text
+  Inception has a rating of 8.8
+  Interstellar has a rating of 8.6
+  Dunkirk has a rating of 7.9
+  ```
+- **B.**
+  ```text
+  Inception has a rating of 8.8
+  Dunkirk has a rating of 7.9
+  Interstellar has a rating of 8.6
+  ```
+- **C.**
+  ```text
+  Dunkirk has a rating of 7.9
+  Interstellar has a rating of 8.6
+  Inception has a rating of 8.8
+  ```
+- **D.**
+  ```text
+  Interstellar has a rating of 8.6
+  Inception has a rating of 8.8
+  Dunkirk has a rating of 7.9
+  ```
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q47 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the below JavaScript program.
+
+```js
+let a = 10;
+let obj = {
+  a: 20,
+  fn: function() {
+    let a = 30;
+    return () => {
+      let a = 40;
+      return this.a;
+    };
+  }
+};
+
+console.log(obj.fn()());
+```
+
+What will be the output of the above program?
+
+- **A.** `10`
+- **B.** `20`
+- **C.** `30`
+- **D.** `40`
+
+::: details Answer
+`B` — `20`
+:::
+
+---
+
+## Q48 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Consider the below JavaScript program.
+
+```js
+const first = "Hello 3";
+
+const obj1 = {
+  first: "Hello 1",
+  secondFunc: function () {
+    console.log(this.first);
+  }
+}
+
+const obj2 = {
+  first: "Hello 2",
+  secondFunc: function () {
+    console.log(this.first);
+    this.secondFunc();
+  }
+}
+
+obj1.secondFunc.apply(obj2, [2, 5, 9]);
+```
+
+What will be the output of the above program, if executed?
+
+- **A.** `Hello 1`
+- **B.** `Hello 1Hello 2`
+- **C.** `Hello 2`
+- **D.** The program will result in an infinite loop
+
+::: details Answer
+`C` — `Hello 2`
+:::
+
+---
+
+## Q49 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Consider the following JavaScript program:
+
+```js
+const user = {
+  name: 'Alice',
+  age: 25,
+  city: 'Boston',
+  country: 'USA'
+};
+
+const { name, city, ...otherInfo } = user;
+const newUser = { name, location: city, ...otherInfo };
+
+console.log(name);
+console.log(otherInfo);
+console.log(newUser);
+```
+
+What will be the output of the above program?
+
+- **A.**
+  ```text
+  Alice
+  { city: 'Boston', age: 25, country: 'USA' }
+  { name: 'Alice', location: 'Boston', city: 'Boston', age: 25, country: 'USA' }
+  ```
+- **B.**
+  ```text
+  Alice
+  { age: 25, country: 'USA' }
+  { name: 'Alice', location: 'Boston', city: 'Boston', age: 25, country: 'USA' }
+  ```
+- **C.**
+  ```text
+  Alice
+  { age: 25, country: 'USA' }
+  { name: 'Alice', location: 'Boston', age: 25, country: 'USA' }
+  ```
+- **D.**
+  ```text
+  undefined
+  { name: 'Alice', city: 'Boston', age: 25, country: 'USA' }
+  { name: 'Alice', location: 'Boston' }
+  ```
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q50 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Consider the following JavaScript code:
+
+```js
+const globalVar = 100;
+var value = 200;
+
+const calculator = {
+  value: 50,
+
+  compute: function() {
+    const innerObj = {
+      value: 25,
+
+      regularMethod: function() {
+        return this.value;
+      },
+
+      arrowMethod: () => {
+        return this.value;
+      },
+
+      mixedMethod: function() {
+        const arrowInside = () => this.value;
+        return arrowInside();
+      }
+    };
+    return {
+      regular: innerObj.regularMethod(),
+      arrow: innerObj.arrowMethod(),
+      mixed: innerObj.mixedMethod()
+    };
+  }
+};
+
+const result = calculator.compute();
+console.log(result.regular);
+console.log(result.arrow);
+console.log(result.mixed);
+```
+
+Assuming this code runs in a browser environment, what will be the output?
+
+- **A.**
+  ```text
+  25
+  200
+  50
+  ```
+- **B.**
+  ```text
+  25
+  50
+  25
+  ```
+- **C.**
+  ```text
+  50
+  200
+  50
+  ```
+- **D.**
+  ```text
+  25
+  200
+  25
+  ```
+
+::: details Answer
+`B` — `25` / `50` / `25`
+:::
+
+---
+
+## Q51 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following statements is true regarding the `"this"` keyword in JavaScript?
+
+- **A.** It always refers to the global object.
+- **B.** Arrow functions have their own `"this"` context.
+- **C.** `"this"` in an event listener always refers to the `window` object.
+- **D.** None of these
+
+::: details Answer
+`D` — None of these
+:::
+
+---
+
+## Q52 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below JavaScript program.
+
+```js
+const obj = {
+  num: 5,
+  multiply: function () {
+    return this.num * 2;
+  },
+};
+const multiply = obj.multiply;
+console.log(multiply());
+```
+
+What will be the output of the above program?
+
+- **A.** `10`
+- **B.** `undefined`
+- **C.** `NaN`
+- **D.** `NULL`
+- **E.** `Error`
+
+::: details Answer
+`C` — `NaN`
+:::
+
+---
+
+## Q53 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following JavaScript program, and predict the output, if executed.
+
+```js
+let propA = 10;
+
+const obj1 = {
+  propA : 20,
+  propB : function () {
+    console.log(propA, this.propA)
+  }
+}
+
+const obj2 = {
+  propA : 30,
+  propB : function () {
+
+    let func = () => console.log(propA, this.propA)
+
+    func()
+  }
+}
+
+obj2.propB.call(obj1);
+```
+
+- **A.** `10 30`
+- **B.** `10 undefined`
+- **C.** `10 20`
+- **D.** The program will raise an error
+
+::: details Answer
+`C` — `10 20`
+:::
+
+---
+
+## Q54 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following JavaScript code snippet. If the code is run on the browser, what will be the output on the console?
+
+```js
+console.log("variable1")
+setTimeout(() => {
+  console.log("variable2")
+  setTimeout(() => {
+    console.log("variable3")
+  }, 500);
+}, 2000)
+console.log("variable4")
+```
+
+- **A.**
+  ```text
+  variable1
+  variable2
+  variable3
+  variable4
+  ```
+- **B.**
+  ```text
+  variable1
+  variable4
+  variable3
+  variable2
+  ```
+- **C.**
+  ```text
+  variable1
+  variable4
+  variable2
+  variable3
+  ```
+- **D.**
+  ```text
+  variable1
+  variable3
+  variable4
+  variable2
+  ```
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q55 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following statements are true regarding event loop in JavaScript?
+
+- **A.** The event loop runs on a separate thread from the main JavaScript execution.
+- **B.** The event loop allows JavaScript to perform non-blocking operations despite being single-threaded.
+- **C.** Callbacks from `setTimeout` are placed in the task queue and executed after the call stack is empty.
+- **D.** All of these
+
+::: details Answer
+`B, C`
+:::
+
+---
+
+## Q56 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the below JavaScript program.
+
+```js
+function Person(name) {
+  this.name = name;
+}
+
+Person.prototype.greet = function() {
+  console.log("Hello, " + this.name);
+};
+
+const john = new Person("John");
+john.greet();
+
+delete john.greet;
+john.greet();
+```
+
+What will be the output of the above program?
+
+- **A.** `Hello, John` / `TypeError: john.greet is not a function`
+- **B.** `Hello, John` / `Hello, undefined`
+- **C.** `TypeError: john.greet is not a function` / `TypeError: john.greet is not a function`
+- **D.** `Hello, John` / `Hello, John`
+
+::: details Answer
+`D` — `Hello, John` / `Hello, John`
+:::
+
+---
+
+## Q57 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the below JavaScript program.
+
+```js
+const obj = {
+  name: "Abhi",
+  greet: function() {
+    console.log(this.name);
+  }
+};
+
+const greet = obj.greet;
+greet();
+```
+
+What will be the output of the above program?
+
+- **A.** `Abhi`
+- **B.** `undefined`
+- **C.** `null`
+- **D.** `Reference Error`
+- **E.** `Garbage Value`
+
+::: details Answer
+`B` — `undefined`
+:::
+
+---
+
+## Q58 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the below JavaScript program.
+
+```js
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  fullName: function() {
+    return this.firstName + " " + this.lastName;
+  }
+};
+
+const newPerson = person.fullName.bind({ firstName: "Jane", lastName: "Smith" });
+console.log(newPerson());
+```
+
+What will be the output of the above program?
+
+- **A.** `John Doe`
+- **B.** `Jane Smith`
+- **C.** `John Smith`
+- **D.** `Jane Doe`
+- **E.** `undefined`
+- **F.** `null`
+- **G.** `Reference Error`
+
+::: details Answer
+`B` — `Jane Smith`
+:::
+
+---
+
+## Q59 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the following Script embedded in an HTML document.
+
+```js
+var var1 = 56;
+
+const exObj = {
+  var2: 24,
+  var1: 15,
+  inObj : {
+    var1: 75,
+    inObjFunc: ()=>{
+      return "Value is " + this.var1;
+    }
+  },
+  exObjFunc: function(){
+    let var2 = 14;
+    return "Value is " + this.var2;
+  }
+}
+
+let x = exObj.inObj
+console.log(x.inObjFunc())
+console.log(exObj.exObjFunc())
+```
+
+What will be the output on console, if the HTML document is rendered using a browser?
+
+- **A.**
+  ```text
+  Value is 75
+  Value is 24
+  ```
+- **B.**
+  ```text
+  Value is 56
+  Value is 24
+  ```
+- **C.**
+  ```text
+  Value is 15
+  Value is 14
+  ```
+- **D.**
+  ```text
+  Value is 56
+  Value is 14
+  ```
+
+::: details Answer
+`B` — `Value is 56` / `Value is 24`
+:::
+
+---
+
+## Q60 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the following Script embedded in an HTML document.
+
+```js
+let myBox = {
+  tool: "Wrench",
+  cutter: "Machine Cutter",
+  get tools(){
+    return `tool: ${this.tool}, cutter: ${this.cutter}`
+  },
+  set tools(q){
+    let box = q.split(' ');
+    this.tool = box[0];
+    this.cutter = box[1];
+  }
+}
+```
+
+Which of the following statements will throw an error on the console when the HTML document is rendered using a browser?
+
+- **A.** `console.log(myBox.tools)`
+- **B.** `console.log(myBox.tools())`
+- **C.** `console.log(myBox.tools('ScrewDriver Grinder'))`
+- **D.** `console.log(myBox.tools = 'ScrewDriver Grinder')`
+
+::: details Answer
+`B, C`
+:::

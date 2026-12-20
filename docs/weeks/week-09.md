@@ -125,3 +125,48 @@ What do `print(check.status)` (checked immediately) and the later `print(check.g
 ::: details Answer
 `A` — `"PENDING"` and `10`
 :::
+
+---
+
+## Q5 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+In a message queue system, if the consumer is slower than the producer, what is likely to occur first?
+
+- **A.** Messages will be dropped
+- **B.** Messages will accumulate in the queue
+- **C.** The consumer will speed up automatically
+- **D.** The producer will block until the consumer is ready
+
+::: details Answer
+`B` — Messages will accumulate in the queue
+:::
+
+---
+
+## Q6 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which of the following is/are the potential benefits of using a message broker?
+
+- **A.** A message broker makes the network scalable for adding more servers to the network.
+- **B.** A message broker allows two servers in a network to directly communicate with each other, without an intermediary.
+- **C.** A message broker is not suited in case of traffic spikes, as messages are retained in the queue until processed.
+- **D.** A message broker can be used for batch processing of messages.
+
+::: details Answer
+`A, D`
+:::
+
+---
+
+## Q7 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which statements are true about handling background tasks in Flask with Celery?
+
+- **A.** Using `time.sleep()` blocks the event loop and is recommended for async tasks
+- **B.** Celery allows long-running tasks to be executed asynchronously
+- **C.** Polling is a strategy to check task status periodically
+- **D.** Flask + Celery + Redis is a common stack for async task management
+
+::: details Answer
+`B, C, D`
+:::

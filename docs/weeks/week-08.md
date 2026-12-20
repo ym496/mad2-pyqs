@@ -313,3 +313,340 @@ Which of the following statements are correct? (Select all that apply)
 ::: details Answer
 `A`, `B`, `C`, `F`
 :::
+
+---
+
+## Q13 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which of the following practices help protect against supply chain attacks?
+
+- **A.** Storing keys only in environment variables
+- **B.** Version pinning
+- **C.** Using only packages with over 1000 stars on GitHub
+- **D.** Reduce Dependencies
+
+::: details Answer
+`B, D`
+:::
+
+---
+
+## Q14 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following options is the correct sequence of steps in JWT authentication?
+
+- **A.** Client sends credentials, server validates and responds with JWT, client stores JWT, client sends JWT with each request.
+- **B.** Client sends credentials, server validates and stores session ID, client sends session ID with each request.
+- **C.** Client sends JWT, server validates and issues a new JWT for each request.
+- **D.** Client sends JWT, server decrypts JWT and checks credentials again.
+
+::: details Answer
+`A`
+:::
+
+---
+
+## Q15 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below Flask implementation with JWT based authentication.
+
+```python
+from flask import Flask, request, jsonify
+import jwt
+import datetime
+
+app = Flask(__name__)
+SECRET_KEY = "supersecret"
+
+def generate_token(user):
+    return jwt.encode(
+        {"user": user, "exp": datetime.datetime.utcnow() + datetime.timedelta(seconds=10)},
+        SECRET_KEY,
+        algorithm="HS256"
+    )
+
+@app.route("/login", methods=["POST"])
+def login():
+    user = request.json.get("user")
+    token = generate_token(user)
+    return jsonify({"token": token})
+
+@app.route("/protected", methods=["GET"])
+def protected():
+    token = request.headers.get("Authorization").split(" ")[1]
+    try:
+        payload = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+        return jsonify({"message": f"Hello {payload['user']}!"})
+    except jwt.ExpiredSignatureError:
+        return jsonify({"error": "Token expired"}), 401
+    except jwt.InvalidTokenError:
+        return jsonify({"error": "Invalid token"}), 403
+```
+
+If a Vue.js client sends this request 15 seconds after login, what response will it receive (assume the token sent is the one, which was received from login)?
+
+```js
+fetch("http://localhost:5000/protected", {
+  method: "GET",
+  headers: { "Authorization": "Bearer <JWT_TOKEN>" }
+})
+.then(res => res.json())
+.then(console.log);
+```
+
+- **A.** `{ "message": "Hello user!" }`
+- **B.** `{ "error": "Token expired" }`
+- **C.** `{ "error": "Invalid token" }`
+- **D.** `{ "message": "Access granted" }`
+
+::: details Answer
+`B` — `{ "error": "Token expired" }`
+:::
+
+---
+
+## Q16 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following Flask app implemented with JWT. The application running on `http://127.0.0.1:5000` and the user logs in using the `/login` endpoint. Read the following questions and select the correct statement.
+
+```python
+app = Flask(__name__)
+app.config["JWT_SECRET_KEY"] = "supersecretkey"
+jwt = JWTManager(app)
+
+@app.route("/login", methods=["POST"])
+def login():
+    user = {"username": "student", "role": "student"}
+    access_token = create_access_token(identity=user)
+    return jsonify(access_token=access_token)
+
+@app.route("/protected", methods=["GET"])
+@jwt_required()
+def protected():
+    current_user = get_jwt_identity()
+    if current_user.get("role") != "admin":
+        return jsonify({"message": "Forbidden: Insufficient permissions"}), 403
+
+    return jsonify(message=f"Hello, {current_user['username']}!")
+
+app.run()
+```
+
+### Q16.1
+
+What will be the response by the following fetch request?
+
+```js
+fetch("http://127.0.0.1:5000/protected", {
+  method: "GET"
+})
+.then(response => {
+  return response.json();
+})
+.then(data => console.log("Protected Route Response:", data))
+.catch(error => console.error("Error:", error));
+```
+
+- **A.** The request will be processed successfully, and `"Hello, student!"` will be returned.
+- **B.** The request will fail with a `401 Unauthorized` error.
+- **C.** The request will return an empty response with a `200 OK` status.
+- **D.** The request will fail with a `403 Forbidden` error.
+
+::: details Answer
+`B` — The request will fail with a `401 Unauthorized` error.
+:::
+
+### Q16.2
+
+What will be the result of the following fetch request?
+
+```js
+fetch("http://127.0.0.1:5000/protected", {
+  method: "GET",
+  headers: {
+    "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVJ9.."
+  }
+})
+.then(response => {
+  if (response.status === 403) {
+    throw new Error("403 Forbidden: Insufficient permissions");
+  }
+  return response.json();
+})
+.then(data => console.log("Protected Route Response:", data))
+.catch(error => console.error("Error:", error));
+```
+
+- **A.** The request will be processed successfully, and `"Hello, student!"` will be returned.
+- **B.** The request will fail with a `401 Unauthorized` error.
+- **C.** The request will return an empty response with a `200 OK` status.
+- **D.** The request will fail with a `403 Forbidden` error.
+
+::: details Answer
+`D` — The request will fail with a `403 Forbidden` error.
+:::
+
+---
+
+## Q17 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following Vue app with the Vue Router shown below and answer the given subquestions.
+
+```js
+const Login = { template: "<p>You are not logged in.</p>" }
+const Profile = { template: "<p>Welcome to profile</p>" }
+const Unauthorized = { template: "<p>You are not authorized</p>" }
+
+const router = new VueRouter({
+  routes: [
+    { path: '/login', component: Login },
+    { path: '/unauthorized', component: Unauthorized },
+    { path: '/profile', component: Profile }
+  ]
+})
+
+new Vue({
+  el: '#app',
+  router,
+  data: {
+    userRole: '',
+    isAuthenticated: false
+  },
+  created() {
+    this.checkAuthentication();
+  },
+  methods: {
+    checkAuthentication() {
+      const token = localStorage.getItem('token');
+      console.log(`token got: ${token}`)
+      this.isAuthenticated = !!token;
+      // this.isAuthenticated = token ? true : false
+      if (this.isAuthenticated) {
+        this.userRole = localStorage.getItem('userRole') || 'user';
+        console.log(`role got: ${this.userRole}`)
+      } else {
+        console.log("no token got")
+        this.$router.replace('/login');
+      }
+    },
+    hasAccess(requiredRole) {
+      const roleHierarchy = {
+        'admin': 3,
+        'manager': 2,
+        'user': 1
+      };
+      const currentRoleLevel = roleHierarchy[this.userRole] || 0;
+      const requiredRoleLevel = roleHierarchy[requiredRole] || 0;
+      console.log(`current role: ${this.userRole}`)
+      console.log(`required role: ${requiredRole}`)
+
+      return currentRoleLevel >= requiredRoleLevel;
+    }
+  },
+  mounted() {
+    if (!this.hasAccess('manager')) {
+      console.log("has manager access")
+      this.$router.replace('/unauthorized');
+    }
+    else {
+      console.log(`has ${this.userRole} access`)
+      this.$router.replace('/profile')
+    }
+  }
+})
+```
+
+### Q17.1
+
+What will be rendered on the browser if the application is loaded on the browser for the first time?
+
+- **A.** `You are not logged in.`
+- **B.** `Welcome to profile`
+- **C.** `You are not authorized.`
+- **D.** None of these.
+
+::: details Answer
+`C` — `You are not authorized.`
+:::
+
+### Q17.2
+
+What will be rendered on the browser for the given value of `localStorage`?
+
+```json
+{
+  token: 112,
+  userRole: "manager"
+}
+```
+
+- **A.** `You are not logged in.`
+- **B.** `Welcome to profile`
+- **C.** `You are not authorized.`
+- **D.** None of these.
+
+::: details Answer
+`B` — `Welcome to profile`
+:::
+
+---
+
+## Q18 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Suppose you want the user data to only be accessible by an authenticated user. What security issue exists in this code?
+
+```js
+// javascript
+methods: {
+  async fetchUserData() {
+    const response = await fetch(`/api/user/${this.userId}`)
+    const data = await response.json()
+    this.userData = data
+  }
+}
+```
+
+```python
+# Flask route
+@app.route('/api/user/<user_id>')
+def get_user(user_id):
+    query = f"SELECT * FROM users WHERE id = {user_id}"
+    result = db.execute(query)
+    return jsonify(result)
+```
+
+- **A.** No authentication check
+- **B.** SQL injection vulnerability
+- **C.** Unvalidated user input
+- **D.** All of these
+
+::: details Answer
+`D` — All of these
+:::
+
+---
+
+## Q19 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+What will happen if a page includes this CSP header and the script attempts to load an external JavaScript file from `otherurl.com`?
+
+**CSP Header:**
+
+```text
+Content-Security-Policy: default-src 'self';
+```
+
+**HTML:**
+
+```html
+<script src="https://otherurl.com/code.js"></script>
+```
+
+- **A.** The script from `otherurl.com` will load normally.
+- **B.** The script will fail to load, and an error will be logged in the console.
+- **C.** The browser will display a warning and allow the script to load.
+- **D.** Nothing will happen; the CSP only affects inline scripts.
+
+::: details Answer
+`B`
+:::

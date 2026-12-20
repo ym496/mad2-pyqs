@@ -81,6 +81,9 @@
   margin-top: auto;
   padding-top: 16px;
   border-top: 1px solid var(--vp-c-divider);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 @media (max-width: 959px) {
@@ -89,7 +92,8 @@
   }
 }
 
-.sidebar-maintainer-link {
+.sidebar-maintainer-link,
+.sidebar-repo-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -99,10 +103,227 @@
   transition: color 0.15s;
 }
 
-.sidebar-maintainer-link:hover {
+.sidebar-maintainer-link:hover,
+.sidebar-repo-link:hover {
   color: var(--vp-c-brand-1);
 }
 
 .sidebar-maintainer-icon {
   flex-shrink: 0;
+}
+
+.vp-doc h2:has(.q-copy-btn),
+.vp-doc h3:has(.q-copy-btn) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vp-doc h2:has(.q-copy-btn) .VPBadge,
+.vp-doc h3:has(.q-copy-btn) .VPBadge {
+  margin-left: 0;
+}
+
+.q-copy-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+
+.q-copy-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+}
+
+.q-copy-btn.copied {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.pyq-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 1.25rem;
+}
+
+.stats-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.stat-kpi {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.stat-kpi-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--vp-c-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-kpi-label {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+}
+
+.stats-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.stats-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stats-card-head > div:first-child {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.stats-card-head .exam-filter {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.vp-doc h2.stats-card-title {
+  margin: 0;
+  padding: 0;
+  border-top: none;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.stats-card-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+}
+
+.stats-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 12px;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.legend-dot.q1,
+.bar-seg.q1 {
+  background: #3b82f6;
+}
+
+.legend-dot.q2,
+.bar-seg.q2 {
+  background: #10b981;
+}
+
+.legend-dot.et,
+.bar-seg.et {
+  background: #8b5cf6;
+}
+
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 86px;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.15s;
+}
+
+.bar-row:hover {
+  background: var(--vp-c-default-soft);
+}
+
+.bar-row.peak .bar-week {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+.bar-week {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+}
+
+.bar-track {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--vp-c-bg-alt);
+  overflow: hidden;
+  gap: 1px;
+}
+
+.bar-seg {
+  display: block;
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.bar-val {
+  text-align: right;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--vp-c-text-1);
+}
+
+.bar-pct {
+  margin-left: 3px;
+  color: var(--vp-c-text-3);
+  font-size: 0.76rem;
 }

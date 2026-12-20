@@ -1215,3 +1215,820 @@ Inside `SearchResults` component, what expression correctly reads the `keyword` 
 ::: details Answer
 `B` — `this.$route.query.keyword`
 :::
+
+---
+
+## Q27 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the below Vue router setup.
+
+```js
+const Product = {
+  template: `<div><h1>Product {{ $route.params.id }}</h1></div>`
+};
+
+const ProductReviews = {
+  template: `<div><h2>Reviews for Product</h2></div>`
+};
+
+const routes = [
+  {
+    path: '/products/:id',
+    component: Product,
+    children: [
+      {
+        path: 'reviews',
+        component: ProductReviews
+      }
+    ]
+  }
+];
+
+const router = new VueRouter({
+  routes
+});
+```
+
+What will be the behavior when the user visits `"/products/123/reviews"`?
+
+- **A.** The `Product` component will be displayed with the id `123`, and the `ProductReviews` component will be displayed as a child route.
+- **B.** The `Product` component will not display anything because the `reviews` path is incorrectly nested.
+- **C.** Only the `ProductReviews` component will be displayed, and the `Product` component will be ignored.
+- **D.** A 404 error will be shown because the `/reviews` route cannot be accessed as a child route.
+
+::: details Answer
+`A`
+:::
+
+---
+
+## Q28 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the below Vue router setup.
+
+Note: Assume that the API `"/api/users/userId"` is operational and returns the user's data including name.
+
+```js
+const UserProfile = {
+  template: `<div><h2>User Profile</h2><p>{{ user.name }}</p></div>`,
+  data() {
+    return {
+      user: {}
+    };
+  },
+  created() {
+    this.fetchUserData();
+  },
+  methods: {
+    async fetchUserData() {
+      const userId = this.$route.query.userId;
+      const response = await fetch(`/api/users/${userId}`);
+      this.user = await response.json();
+    }
+  }
+};
+
+const routes = [
+  { path: '/user', component: UserProfile }
+];
+
+const router = new VueRouter({
+  routes
+});
+```
+
+What will happen if the user navigates to `"/user?userId=123"`?
+
+- **A.** The component will display the user's name (fetched from API) correctly as expected.
+- **B.** The component will show because the API call will never be triggered.
+- **C.** The component will always show an empty profile because the `userId` query parameter is not reactive.
+- **D.** The component will throw an error because `this.$route.query` is not defined.
+
+::: details Answer
+`A`
+:::
+
+---
+
+## Q29 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+What will be the visited pages history when the user navigates between pages and refreshes the page?
+
+```html
+<template>
+  <div>
+    <button @click="goToPage('Home')">Go to Home</button>
+    <button @click="goToPage('About')">Go to About</button>
+    <button @click="goToPage('Contact')">Go to Contact</button>
+
+    <div v-if="visitedPages.length">
+      <h3>Visited Pages:</h3>
+      <ul>
+        <li v-for="(page, index) in visitedPages" :key="index">{{ page }}</li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      visitedPages: []
+    };
+  },
+  mounted() {
+    const storedPages = JSON.parse(sessionStorage.getItem('visitedPages')) || [];
+    this.visitedPages = storedPages;
+  },
+  methods: {
+    goToPage(page) {
+      this.visitedPages.push(page);
+      sessionStorage.setItem('visitedPages', JSON.stringify(this.visitedPages));
+      this.$router.push(`/${page.toLowerCase()}`);
+    }
+  }
+};
+</script>
+```
+
+- **A.** The list of visited pages will reset to empty after the page is refreshed.
+- **B.** The list of visited pages will be updated with the current page after every navigation and will not reset even after reload.
+- **C.** The navigation history will not be stored in `sessionStorage`.
+- **D.** All of these
+
+::: details Answer
+`B`
+:::
+
+---
+
+## Q30 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the below Vue.js application.
+
+```html
+<template>
+  <div>
+    <input v-model="name" placeholder="Enter name">
+    <input v-model="email" placeholder="Enter email">
+    <button @click="submitForm">Submit</button>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      name: '',
+      email: ''
+    };
+  },
+  mounted() {
+    if (localStorage.getItem('formData')) {
+      const savedData = JSON.parse(localStorage.getItem('formData'));
+      this.name = savedData.name;
+      this.email = savedData.email;
+    }
+  },
+  watch: {
+    name(newVal) {
+      localStorage.setItem('formData', JSON.stringify({ name: newVal, email: localStorage.email }));
+    },
+    email(newVal) {
+      localStorage.setItem('formData', JSON.stringify({ name: localStorage.name, email: newVal }));
+    }
+  },
+  methods: {
+    submitForm() {
+      localStorage.removeItem('formData');
+      this.name = '';
+      this.email = '';
+    }
+  }
+};
+</script>
+```
+
+What will happen if the user submits the form and reloads the page?
+
+- **A.** The form data will persist in the input fields even after submission and page reload.
+- **B.** The form data will be cleared after submission, and no data will appear after a page reload.
+- **C.** The form data will appear in the inputs after submission and page reload, but only until the user starts typing again.
+- **D.** The page will go blank.
+
+::: details Answer
+`B`
+:::
+
+---
+
+## Q31 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the below Vuex implementation.
+
+```js
+const store = new Vuex.Store({
+  state: {
+    token: sessionStorage.getItem('authToken') || null
+  },
+  mutations: {
+    setToken(state, token) {
+      state.token = token;
+      sessionStorage.setItem('authToken', token);
+    },
+    clearToken(state) {
+      state.token = null;
+      sessionStorage.removeItem('authToken');
+    }
+  },
+  actions: {
+    login({ commit }, token) {
+      commit('setToken', token);
+    },
+    logout({ commit }) {
+      commit('clearToken');
+    }
+  }
+});
+```
+
+After the user logs in with a token and refreshes the page, what will happen to the Vuex state and the session storage?
+
+- **A.** The session storage will reset, but the Vuex state will still contain the `"authToken"`.
+- **B.** Both the Vuex state and the `sessionStorage` will retain the token after the page refresh.
+- **C.** The Vuex state will load the token from `sessionStorage` after the page refresh.
+- **D.** The token will be lost from both the Vuex state and `sessionStorage` after the page refresh.
+
+::: details Answer
+`C` — The Vuex state will load the token from `sessionStorage` after the page refresh.
+:::
+
+---
+
+## Q32 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the following HTML, which includes Vue 2 and Vue Router 3 CDN links.
+
+```html
+<body>
+  <div id="app"></div>
+  <script>
+    const Home = { template: `<h1>Home</h1>` }
+    const NewestComments = { template: `<h3>Newest Comments</h3>` }
+    const TopComments = { template: `<h3>Top Comments</h3>` }
+    const SearchResults = { template: `<h3>Search Results</h3>` }
+    const TopBar = { template: `<h3>Topbar</h3>` }
+    const NavBar = { template: `<h3>Navbar</h3>` }
+    const VideoDetail = { template: `<div>Video Details <router-view />
+                                  </div>` }
+
+    const routes = [
+      { path: '/', component: Home },
+      {
+        path: '/video/:id',
+        component: VideoDetail,
+        props: true,
+        children: [
+          { path: 'comments/top', component: TopComments },
+          { path: 'comments/newest', component: NewestComments }
+        ]
+      },
+      { path: '/search/:query', component: SearchResults, props: true }
+    ];
+
+    new Vue({
+      el: '#app',
+      template: `<div>
+                  <TopBar />
+                  <NavBar />
+                  <router-view />
+                </div>`,
+      router: new VueRouter({ routes }),
+      components: { TopBar, NavBar }
+    })
+  </script>
+</body>
+```
+
+Given this router setup, which of the following will happen when a user navigates to `localhost:5000/#/video/5/comments/newest`, assuming the webpage is hosted on `localhost:5000`?
+
+- **A.** The `TopNavbar` and `Navbar` components will remain visible, and the `NewestComments` component will be displayed inside the `VideoDetail` component.
+- **B.** The `Home` component will be visible.
+- **C.** The `TopComments` component will be displayed.
+- **D.** No component will be shown.
+
+::: details Answer
+`A`
+:::
+
+---
+
+## Q33 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+Consider the below Vue component.
+
+```html
+<template>
+  <div>
+    <button @click="setDarkMode">Dark Mode</button>
+    <button @click="setLightMode">Light Mode</button>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+      theme: localStorage.getItem('theme') || 'light'
+    };
+  },
+  methods: {
+    setDarkMode() {
+      this.theme = 'dark';
+      localStorage.setItem('theme', 'dark');
+    },
+    setLightMode() {
+      this.theme = 'light';
+      localStorage.setItem('theme', 'light');
+    }
+  }
+};
+</script>
+```
+
+Which of the following statement(s) is/are correct about the behavior of the above component?
+
+- **A.** The theme will persist across page reloads because it is stored in `localStorage`.
+- **B.** If the user opens a new tab, the theme will reset to `'light'` in that new tab.
+- **C.** The theme will reset to `'light'` every time the page is refreshed.
+- **D.** The theme will be shared across all open tabs, as `localStorage` is accessible across tabs of the same origin.
+
+::: details Answer
+`A, D`
+:::
+
+---
+
+## Q34 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Consider the following application with markup `index.html` and script `app.js`.
+
+`index.html`:
+
+```html
+<body>
+  <div id="app">
+    <router-view></router-view>
+  </div>
+</body>
+```
+
+`app.js`:
+
+```js
+const Header = {
+  template: `<div>This is header <router-view /> </div>`,
+}
+const Error = {
+  template: '<div> 404 Page not found</div>',
+}
+const Profile = {
+  template: `<div> Welcome to profile page</div>`,
+}
+const routes = [
+  {
+    path: '/',
+    component: Header,
+    children: [
+      { path: 'profile', component: Profile },
+      { path: '*', component: Error },
+    ],
+  },
+]
+const router = new VueRouter({
+  routes,
+})
+new Vue({
+  el: '#app',
+  router,
+})
+```
+
+Suppose the application is running on `http://127.0.0.1:8080`. What will be rendered in the browser?
+
+- **A.** `This is header404 Page not found`
+- **B.** `404 Page not foundThis is header`
+- **C.** `Welcome to profile pageThis is header`
+- **D.** `This is headerWelcome to profile page`
+
+::: details Answer
+`A` — `This is header404 Page not found`
+:::
+
+---
+
+## Q35 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Consider the following Vue application with markup `"index.html"` and JavaScript file `"app.js"`.
+
+`index.html`:
+
+```html
+<div id = "app">
+  <input v-model = "phrase" @input = "compute_marks">
+  <p> {{marks}} </p>
+</div>
+<script src = "app.js"></script>
+```
+
+`app.js`:
+
+```js
+new Vue({
+  el : "#app",
+  data : {
+    phrase : "AppDev",
+    marks : 50,
+  },
+
+  mounted() {
+    this.phrase = "Bravo";
+    this.marks = 50;
+
+    if (localStorage.marks) {
+      this.phrase += "2";
+      this.marks = parseInt(localStorage.marks) + 20;
+    }
+    else {
+      this.phrase += "1";
+      this.marks += 10;
+    }
+  },
+
+  methods : {
+    compute_marks() {
+      localStorage.setItem("phrase", this.phrase);
+      localStorage.setItem("marks", this.marks + 10);
+    }
+  }
+})
+```
+
+Suppose you open `"index.html"` file in a browser, and type the text `"Hurray"` in the text box shown (after removing the previous text, if any), and hard refresh the page 7 times, without clicking anywhere. What will be the value shown in the text box, and the `"marks"` placeholder, respectively?
+
+Tip: The `"oninput"` event occurs immediately after the value of an element has changed.
+
+- **A.** `Bravo1, 70`
+- **B.** `Bravo2, 90`
+- **C.** `Bravo1, 60`
+- **D.** `Bravo2, 70`
+- **E.** `Bravo1, 80`
+
+::: details Answer
+`B` — `Bravo2, 90`
+:::
+
+---
+
+## Q36 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Consider the below Vue component template and script definitions that use Vue router.
+
+Vue component template:
+
+```html
+<template>
+  <div>
+    <h1>{{ pageAction }}</h1>
+    <router-link to="/login" v-if="showLogin">Login</router-link>
+    <router-link to="/register" v-if="showRegister">Register</router-link>
+    <router-view></router-view>
+  </div>
+</template>
+```
+
+Filename: `script.js`
+
+```html
+<script>
+export default {
+  name: 'App',
+  data() {
+    return {
+      pageAction: 'Login or Signup',
+      showLogin: true,
+      showRegister: false,
+    };
+  },
+  watch: {
+    '$route.path'() {
+      if (this.$route.path === '/login') {
+        this.showRegister = true;
+        this.showLogin = false;
+        this.pageAction = 'Login Page';
+      } else if (this.$route.path === '/register') {
+        this.showRegister = false;
+        this.showLogin = true;
+        this.pageAction = 'Register Page';
+      } else {
+        this.pageAction = 'Login or Signup';
+      }
+    },
+  },
+};
+</script>
+```
+
+Assuming that the corresponding routes are properly configured, what does this component structure accomplish?
+
+- **A.** As soon as the app is run by a client, it displays a web page with a heading title `"Login or Signup"` and two navigation links to `"Login"` and `"Register"`
+- **B.** It dynamically updates the heading title based on the route and conditionally shows navigation links to `"Login"` and `"Register"`
+- **C.** It has a bug and will throw a runtime error.
+- **D.** The heading title is populated with the value `"Login or Signup"` when the user opens the app for the first time.
+
+::: details Answer
+`B, D`
+:::
+
+---
+
+## Q37 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Consider the following JavaScript code running in a browser:
+
+```js
+localStorage.setItem('score', '10');
+sessionStorage.setItem('multiplier', '3');
+
+for (let i = 0; i < 2; i++) {
+  let score = localStorage.getItem('score');
+  let multiplier = sessionStorage.getItem('multiplier');
+
+  score = score + 5;
+  multiplier = multiplier * 2;
+
+  localStorage.setItem('score', score);
+  sessionStorage.setItem('multiplier', multiplier);
+}
+
+console.log(localStorage.getItem('score'));
+console.log(sessionStorage.getItem('multiplier'));
+```
+
+What will be the output in the browser console?
+
+- **A.**
+  ```text
+  20
+  12
+  ```
+- **B.**
+  ```text
+  20
+  NaN
+  ```
+- **C.**
+  ```text
+  NaN
+  12
+  ```
+- **D.** None of these *(actual output: `1055` and `12`)*
+
+::: details Answer
+`D` — None of these
+:::
+
+---
+
+## Q38 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Given this Vue Router setup:
+
+```js
+const routes = [
+  { path: '/user/:id/profile', component: UserProfile },
+  { path: '/user/:id', component: User },
+  { path: '*', component: NotFound },
+  { path: '/user/:id/settings', component: UserSettings },
+];
+```
+
+What component renders for URL `/user/123/settings`?
+
+- **A.** `UserProfile`
+- **B.** `User`
+- **C.** `NotFound`
+- **D.** `UserSettings`
+
+::: details Answer
+`C` — `NotFound`
+:::
+
+---
+
+## Q39 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Consider the following Vue Router configuration in a Vue 2 application:
+
+```js
+const routes = [
+  {
+    path: '/',
+    name: 'Home',
+    component: HomeView
+  },
+  {
+    path: '/user/:id',
+    name: 'UserProfile',
+    component: UserProfile
+  },
+  {
+    path: '/product/:category/:id',
+    name: 'ProductDetail',
+    component: ProductDetail
+  }
+];
+```
+
+In a Vue component, you have these navigation methods:
+
+```html
+<template>
+  <div>
+    <button @click="goToUser">View User</button>
+    <button @click="goToProduct">View Product</button>
+    <router-link :to="{ name: 'Home' }">Home</router-link>
+  </div>
+</template>
+
+<script>
+export default {
+  methods: {
+    goToUser() {
+      this.$router.push({ name: 'UserProfile', params: { id: 123 } });
+    },
+    goToProduct() {
+      this.$router.push({ name: 'ProductDetail',
+                          params: { category: 'electronics', id: 456}
+                        });
+    },
+    navigateOne() {
+      this.$router.push({ name: 'UserProfile', params: { id: 555 },
+                          query: { tab: 'settings'}
+                        });
+    },
+    navigateTwo() {
+      this.$router.replace({ name: 'Home' });
+    },
+    goBack() {
+      this.$router.go(-1);
+    }
+  }
+}
+</script>
+```
+
+### Q39.1
+
+What URLs will be generated when the user clicks each navigation element?
+
+- **A.** User button: `/user`, Product button: `/product`, Home link: `/home`
+- **B.** User button: `/user/123`, Product button: `/product/electronics/456`, Home link: `/`
+- **C.** User button: `/UserProfile/123`, Product button: `/ProductDetail/electronics/456`, Home link: `/Home`
+- **D.** User button: `/user?id=123`, Product button: `/product?category=electronics&id=456`, Home link: `/`
+
+::: details Answer
+`B`
+:::
+
+### Q39.2
+
+Using the same Vue Router configuration from the previous question, Select ALL correct statements about these navigation methods.
+
+- **A.** The `"View User"` link will navigate to `/user/789` and match the `UserProfile` route
+- **B.** The `navigateOne()` method will create URL `/user/555?tab=settings`
+- **C.** The `$router.replace()` method adds a new entry to the browser history
+- **D.** The `$router.go(-1)` method navigates to the previous page in browser history
+
+::: details Answer
+`B, D`
+:::
+
+---
+
+## Q40 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below Vue app.
+
+```html
+<div id="app">
+  <router-link to="/foo">Go to Foo</router-link>
+  <router-view></router-view>
+</div>
+<script>
+const Foo = { template: '<div>Foo</div>' };
+const Bar = { template: '<div>Bar</div>' };
+
+const routes = [
+  { path: '/foo', component: Foo },
+  { path: '/bar', component: Bar },
+  { path: '/', component: Bar }
+];
+
+const router = new VueRouter({ routes });
+
+new Vue({
+  el: '#app',
+  router
+});
+</script>
+```
+
+What happens when the user clicks `"Go to Foo"`?
+
+- **A.** Browser navigates to `/foo` and displays `"Foo"`.
+- **B.** Browser navigates to `/foo` but displays nothing.
+- **C.** Error: No matching route.
+- **D.** None of these
+
+::: details Answer
+`A` — Browser navigates to `/foo` and displays `"Foo"`.
+:::
+
+---
+
+## Q41 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the following JavaScript code.
+
+```js
+function addItemToCart(item) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push(item);
+  localStorage.setItem('cart', JSON.stringify(cart));
+}
+
+function getCartItems() {
+  return JSON.parse(localStorage.getItem('cart')) || [];
+}
+
+addItemToCart({ id: 1, name: 'Laptop' }.name);
+console.log(getCartItems());
+```
+
+The above code is initially loaded on the browser and then the browser is refreshed two times. What will be the final output?
+
+- **A.** `[]`
+- **B.** `['Laptop', 'Laptop', 'Laptop']`
+- **C.** `[{ id: 1, name: 'Laptop' }]`
+- **D.** `[undefined]`
+
+::: details Answer
+`B` — `['Laptop', 'Laptop', 'Laptop']`
+:::
+
+---
+
+## Q42 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Which of the following statements is FALSE?
+
+- **A.** `Cache-Control: no-store` prevents caching
+- **B.** `ETag` helps validate cache freshness
+- **C.** Data stored in `sessionStorage` remains available even after the browser is closed and reopened.
+- **D.** `localStorage` has larger storage limit than cookies
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q43 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the below Vue router configuration.
+
+```js
+const routes = [
+  {
+    path: '/user/:id',
+    component: UserProfile
+  }
+];
+
+const router = new VueRouter({
+  routes
+});
+```
+
+Which of the following is a valid way to access the `"id"` parameter inside the `UserProfile` component?
+
+- **A.** `this.$route.params.id`
+- **B.** `this.$router.params.id`
+- **C.** `this.$route.query.id`
+- **D.** `this.$route.params['id']`
+
+::: details Answer
+`A, D`
+:::

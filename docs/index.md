@@ -1,6 +1,10 @@
 # MAD 2 — Weekly PYQs
 
-Previous year questions for **Modern Application Development II**, organized by week.
+Previous year questions for **Modern Application Development II (MAD 2)**, organized strictly by the week-wise course syllabus below. 
+
+Every question has been mapped to a single week based on the topics it tests; where a question spans multiple concepts or is ambiguous, it is placed in the closest matching week.
+
+## Syllabus & Weeks
 
 - [Week 1](/weeks/week-01) — Intro to JS, Syntax, DOM, Coercion, Objects & Arrays, `let`/`var`/`const`, Hoisting, Closures
 - [Week 2](/weeks/week-02) — Functions, `call`/`apply`/`bind`, Object Context, Classes & Prototypes, Destructuring, Callbacks, Timers
@@ -14,6 +18,12 @@ Previous year questions for **Modern Application Development II**, organized by 
 - [Week 10](/weeks/week-10) — SSE, Webhooks, Python SMTP Server
 - [Week 11](/weeks/week-11) — Caching with Redis
 - [Week 12](/weeks/week-12) — CORS and Cookies
+
+## Study Tips
+
+- **Practice as you finish each week:** After completing a week's lectures, solve that week's PYQs (filtered by Quiz 1, Quiz 2, or End Term) to see how exam questions are framed.
+- **Run and experiment:** Every snippet and option is converted into copyable text and fenced code blocks, so if you have a doubt while practicing, you can run or drop it into the right environment for that format(console, terminal, or playground), tweak values, and see what happens yourself.
+- **Copy directly for LLMs:** Use the **Copy** button next to any question to copy its full Markdown, code blocks, and options with prompt context ready to paste into an LLM when you want an explanation.
 
 ---
 

@@ -644,3 +644,456 @@ Which of the following best describes what happens and what the developer should
 ::: details Answer
 `D`
 :::
+
+---
+
+## Q14 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the below Vuex setup.
+
+```js
+const store = new Vuex.Store({
+  state: {
+    cart: [
+      { id: 1, name: 'Item 1', price: 100 },
+      { id: 2, name: 'Item 2', price: 200 }
+    ]
+  },
+  getters: {
+    totalPrice(state) {
+      return state.cart.reduce((total, item) => total + item.price, 0);
+    }
+  },
+  mutations: {
+    addToCart(state, item) {
+      state.cart.push(item);
+    }
+  },
+  actions: {
+    addItemToCart({ commit }, item) {
+      commit('addToCart', item);
+    }
+  }
+});
+```
+
+What will happen if the user dispatches the `"addItemToCart"` action to add a new item to the cart?
+
+- **A.** The total price will remain the same until the page is refreshed.
+- **B.** The total price will not reflect the new item because the getter is not reactive.
+- **C.** The total price will be updated immediately in the Vuex store.
+- **D.** A mutation error will occur because the `cart` array is not updated.
+
+::: details Answer
+`C` — The total price will be updated immediately in the Vuex store.
+:::
+
+---
+
+## Q15 <Badge type="info" text="Quiz 2 · 01 Dec 2024" />
+
+In Vuex, what is the purpose of mutations?
+
+- **A.** To commit asynchronous operations
+- **B.** To directly mutate the state
+- **C.** To get the state
+- **D.** To define computed properties
+
+::: details Answer
+`B` — To directly mutate the state
+:::
+
+---
+
+## Q16 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Suppose you are organizing a felicitation program for the students with exemplary performance in the BS program. You have the scorecard of all the students. The administration has decided to shortlist the students based on the following 2 criteria:
+
+1. The student must have an `"S"` in their MAD II project
+2. The overall CGPA of the student must be greater than `8`
+
+Fill in the `code1` & `code2`, which can be used in Vuex Store to update the `"awardees"` state variable with the objects of those students who satisfy the above-mentioned criteria. The objects to be inserted in the `"awardees"` state variable must only have the student ID and a random token generated in the `"send_task"` action function.
+
+```js
+const store = new Vuex.Store({
+  state : {
+    bs_program : [
+      {
+        student_id : 'stu1001',
+        mad2_grade : 'S',
+        cgpa : 8.35
+      },
+      {
+        student_id : 'stu1002',
+        mad2_grade : 'A',
+        cgpa : 8.78
+      },
+      {
+        student_id : 'stu1003',
+        mad2_grade : 'S',
+        cgpa : 9.1
+      },
+      {
+        student_id : 'stu1004',
+        mad2_grade : 'S',
+        cgpa : 7.44
+      },
+    ],
+    awardees : []
+  },
+
+  mutations : {
+    update_final(state, payload) {
+      for (student of state.bs_program)
+        // code2
+    }
+  },
+  actions : {
+    send_task : function (context) {
+      const token = get_token(); // generates a random token
+      // code1
+    }
+  }
+})
+```
+
+- **A.**
+  ```js
+  // code1:
+  this.$store.commit("update_final", {"min": 8, "token": token});
+  // code2:
+  if (student.mad2_grade != "S" && student.cgpa > 8) {
+    const obj = {};
+    obj.student_id = student.student_id;
+    obj.token = payload.token
+    state.awardees.push(student)
+  }
+  ```
+- **B.**
+  ```js
+  // code1:
+  context.commit("update_final", 8, token);
+  // code2:
+  if (mad2_grade != "S" && cgpa > 8) {
+    awardees.push(company)
+  }
+  ```
+- **C.**
+  ```js
+  // code1:
+  this.$store.commit("update_final", 8, token);
+  // code2:
+  if (mad2_grade != "S" && cgpa > 8) {
+    awardees.push(company)
+  }
+  ```
+- **D.**
+  ```js
+  // code1:
+  context.commit("update_final", {"min": 8, "token": token});
+  // code2:
+  if (student.mad2_grade != "S" && student.cgpa > 8) {
+    const obj = {};
+    obj.student_id = student.student_id;
+    obj.token = payload.token
+    state.awardees.push(student)
+  }
+  ```
+
+::: details Answer
+`D`
+:::
+
+---
+
+## Q17 <Badge type="info" text="Quiz 2 · 04 Aug 2024" />
+
+Which of the following statement(s) is/are incorrect regarding Vuex?
+
+- **A.** A Vuex store provides a single source of truth that can drive the application.
+- **B.** It provides a variable named `"this.$vuexstore"` to allow components to access the store data.
+- **C.** A component cannot have its own local state, if the application uses Vuex.
+- **D.** The mutations and actions are some constructs of a Vuex store.
+
+::: details Answer
+`B, C`
+:::
+
+---
+
+## Q18 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which of the following are true about mutations and actions in Vuex?
+
+- **A.** Actions can be asynchronous
+- **B.** Only actions can call APIs through fetch call
+- **C.** Mutations should modify state directly
+- **D.** Mutations can be asynchronous
+
+::: details Answer
+`A, B, C`
+:::
+
+---
+
+## Q19 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below Vuex store configuration:
+
+```js
+const store = new Vuex.Store({
+  state: {
+    items: [],
+  },
+  mutations: {
+    addItem(state, item) {
+      state.items.push(item);
+    },
+  },
+  actions: {
+    addItemAsync({ commit }, item) {
+      setTimeout(() => {
+        commit('addItem', item);
+      }, 1000);
+    },
+  },
+});
+```
+
+If the `addItemAsync` action is dispatched with the item `'Vue.js'`, what will be the state of `items` after 2 seconds?
+
+- **A.** `[]`
+- **B.** `[ 'Vue.js', 'Vue.js' ]`
+- **C.** `[ 'Vue.js' ]`
+- **D.** `[ object ]`
+
+::: details Answer
+`B` — `[ 'Vue.js', 'Vue.js' ]` *(per official key)*
+:::
+
+---
+
+## Q20 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below Vuex setup. What is logged to the console immediately after dispatching the action?
+
+```js
+const store = new Vuex.Store({
+  state: {
+    value: 0
+  },
+  mutations: {
+    setValue(state, payload) {
+      state.value = payload;
+    }
+  },
+  actions: {
+    async updateValue({ commit }) {
+      const newValue = await fetchData();
+      commit('setValue', newValue);
+    }
+  }
+});
+
+function fetchData() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(42), 2000);
+  });
+}
+
+store.dispatch('updateValue');
+console.log(store.state.value);
+```
+
+- **A.** `0`
+- **B.** `42`
+- **C.** Undefined behavior
+- **D.** `Error: Action did not resolve`
+
+::: details Answer
+`A` — `0`
+:::
+
+---
+
+## Q21 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below Vuex store configuration:
+
+```js
+const store = new Vuex.Store({
+  state: {
+    count: 0,
+  },
+  mutations: {
+    increment(state) {
+      state.count++;
+    },
+  },
+});
+```
+
+And the below Vue component:
+
+```html
+<template>
+  <div>
+    <button @click="increment">Increment</button>
+    <p>Count: {{ count }}</p>
+  </div>
+</template>
+
+<script>
+import { mapState, mapMutations } from 'vuex';
+
+export default {
+  computed: {
+    mapState(['count']),
+  },
+  methods: {
+    mapMutations(['increment']),
+  },
+};
+</script>
+```
+
+What will be displayed in the placeholder `"<code v-pre>{{ count }}</code>"` on the browser after clicking the `"Increment"` button 3 times?
+
+::: details Answer
+`3`
+:::
+
+---
+
+## Q22 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+What's the issue with this Vuex mutation? Assuming this mutation is part of Vuex store.
+
+```js
+mutations: {
+  updateUser(state, userData) {
+    state.user = userData
+    state.lastUpdated = Date.now()
+    if (userData.role === 'admin') {
+      fetchAdminData().then(data => {
+        state.adminData = data
+      })
+    }
+  }
+}
+```
+
+- **A.** Multiple state changes in one mutation
+- **B.** Async operation in mutation
+- **C.** Direct state mutation
+- **D.** Both Multiple state changes in one mutation and Async operation in mutation
+
+::: details Answer
+`B` — Async operation in mutation
+:::
+
+---
+
+## Q23 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Given the following Vuex store setup:
+
+```js
+const store = new Vuex.Store({
+  state: {
+    counter: 0
+  },
+  mutations: {
+    increment(state) {
+      state.counter++;
+    }
+  },
+  actions: {
+    async incrementAsync({ commit }) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      commit('increment');
+    }
+  }
+});
+```
+
+Assuming the store is correctly binded with a Vue app, what will be the correct behavior when the following code is executed?
+
+`this.$store.dispatch('incrementAsync');`
+
+- **A.** The `increment` mutation will be called immediately after the dispatch.
+- **B.** The state will be updated after the asynchronous operation completes.
+- **C.** The `incrementAsync` action will be executed synchronously, and `increment` will be committed before the promise resolves.
+- **D.** The action will be skipped since mutations cannot be called inside actions.
+
+::: details Answer
+`B` — The state will be updated after the asynchronous operation completes.
+:::
+
+---
+
+## Q24 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Consider the following HTML, which includes Vue 2 and Vuex CDN links.
+
+```html
+<div id="app">
+  <p v-if="userData">User: {{ userData.name }}</p>
+  <p v-else>No user data available</p>
+</div>
+
+<script>
+  const store = new Vuex.Store({
+    state: {
+      userData: null
+    },
+    mutations: {
+      setUserData(state, data) {
+        state.userData = data;
+      }
+    },
+    actions: {
+      fetchUserData({ commit }) {
+        return fetch('https://httpstat.us/500')
+          .then(response => {
+            if (!response.ok) throw new Error('Network error');
+            return response.json();
+          })
+          .then(data => {
+            commit('setUserData', data);
+          },
+            error => {
+              commit('setUserData', { name: 'Luke' })
+            })
+          .catch(() => {
+            commit('setUserData', null);
+          });
+      }
+    }
+  });
+
+  new Vue({
+    el: '#app',
+    store,
+    created() {
+      this.$store.dispatch('fetchUserData');
+    },
+    computed: {
+      userData() {
+        return this.$store.state.userData;
+      }
+    }
+  });
+</script>
+```
+
+What will be rendered on the browser, if the `fetch` request gets back `500` status code?
+
+- **A.** The `userData` in the store is set to the data from the API.
+- **B.** `User: null`
+- **C.** The error will be logged, Nothing will be displayed
+- **D.** `User: Luke`
+
+::: details Answer
+`D` — `User: Luke`
+:::

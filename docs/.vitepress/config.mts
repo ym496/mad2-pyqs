@@ -48,6 +48,7 @@ export default defineConfig({
       { text: 'Week 10', link: '/weeks/week-10' },
       { text: 'Week 11', link: '/weeks/week-11' },
       { text: 'Week 12', link: '/weeks/week-12' },
+      { text: 'Summary', link: '/stats' },
     ],
 
     docFooter: {

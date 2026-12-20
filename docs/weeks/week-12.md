@@ -152,3 +152,169 @@ Which of the following are valid capabilities of Lighthouse while analyzing a we
 ::: details Answer
 `A`, `B`, `D`
 :::
+
+---
+
+## Q8 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+What distinguishes a Progressive Web App (PWA) from a traditional web application?
+
+- **A.** PWAs must be downloaded from an app store
+- **B.** PWAs only work on mobile devices
+- **C.** PWAs can work offline and be installed on the home screen
+- **D.** PWAs require native mobile code
+
+::: details Answer
+`C` — PWAs can work offline and be installed on the home screen
+:::
+
+---
+
+## Q9 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+What is the primary purpose of CORS (Cross-Origin Resource Sharing)?
+
+- **A.** To encrypt data between client and server
+- **B.** To compress HTTP responses
+- **C.** To authenticate users across applications
+- **D.** To control which domains can access resources
+
+::: details Answer
+`D` — To control which domains can access resources
+:::
+
+---
+
+## Q10 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which of the following factors directly affect the speed and performance of a web page load?
+
+- **A.** The number of CSS selectors in the stylesheet
+- **B.** Use of semantic HTML tags
+- **C.** Number of HTTP requests made
+- **D.** File size of resources (like images, JS)
+
+::: details Answer
+`C, D`
+:::
+
+---
+
+## Q11 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which factors directly impact the Lighthouse "Performance" score?
+
+- **A.** First Contentful Paint (FCP)
+- **B.** Time to Interactive (TTI)
+- **C.** Layout Shift
+- **D.** HTTPS usage
+
+::: details Answer
+`A, B, C`
+:::
+
+---
+
+## Q12 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Given the Flask app:
+
+```python
+from flask import Flask
+from flask_cors import CORS
+
+app = Flask(__name__)
+CORS(app, resources={r"/api/*": {"origins": "http://localhost:3000"}})
+
+@app.route('/api/data')
+def data():
+    return {"msg": "Success"}
+```
+
+Frontend code:
+
+```js
+fetch("http://localhost:5000/api/data")
+  .then(res => res.json())
+  .then(data => console.log(data));
+```
+
+What will happen when run from a Vue app hosted at `http://localhost:5173`?
+
+- **A.** Request succeeds
+- **B.** CORS error occurs
+- **C.** 404 error
+- **D.** The server crashes
+
+::: details Answer
+`B` — CORS error occurs
+:::
+
+---
+
+## Q13 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following is NOT a common performance metric measured by Google Lighthouse?
+
+- **A.** First Contentful Paint (FCP)
+- **B.** Time to Interactive (TTI)
+- **C.** Total Blocking Time (TBT)
+- **D.** Database Query Time (DQT)
+
+::: details Answer
+`D` — Database Query Time (DQT)
+:::
+
+---
+
+## Q14 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the below CORS enabled Flask app.
+
+```python
+from flask import Flask
+from flask_cors import CORS
+
+app = Flask(__name__)
+CORS(app, resources={r"/api/*": {"origins": "http://localhost:5000"}})
+
+@app.route("/api/data")
+def data():
+    return {"message": "Hello from Flask"}
+```
+
+If a Vue.js frontend (simulation given below) at `"http://localhost:3000"` tries to fetch data, what will happen?
+
+```js
+fetch("http://localhost:5000/api/data")
+  .then(response => response.json())
+  .then(data => console.log(data));
+```
+
+- **A.** The request will be blocked due to CORS policy.
+- **B.** The request will succeed and return `{ "message": "Hello from Flask" }`.
+- **C.** The request will fail because Vue.js does not support CORS.
+- **D.** The server will crash due to incorrect CORS settings.
+
+::: details Answer
+`A` — The request will be blocked due to CORS policy.
+:::
+
+---
+
+## Q15 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+In the following code, which attributes ensure that the cookie will only be sent over HTTPS and restrict it from cross-site requests?
+
+```python
+response.set_cookie('session_id', 'abc123', secure=option1, samesite=option2)
+```
+
+- **A.** `secure=True` and `samesite='Strict'`
+- **B.** `secure=False` and `samesite='Strict'`
+- **C.** `secure=True` and `samesite='None'`
+- **D.** `secure=False` and `samesite='Lax'`
+
+::: details Answer
+`A` — `secure=True` and `samesite='Strict'`
+:::

@@ -247,3 +247,147 @@ Which of the following statement(s) is/are true about GraphQL?
 ::: details Answer
 `A`, `B`
 :::
+
+---
+
+## Q8 <Badge type="info" text="Quiz 2 · 16 Mar 2025" />
+
+Consider the following JavaScript code.
+
+```js
+async function fetchData() {
+  try {
+    const response = await fetch('https://api.example.com/data');
+    if (!response.ok) throw new Error('HTTP error');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    if (error.name === 'TypeError') {
+      return { status: 'network error' };
+    }
+    return { status: 'http error' };
+  }
+}
+```
+
+When the function is called what will be returned if the server is **unreachable**?
+
+- **A.** `{ status: 'http error' }`
+- **B.** `{ status: 'network error' }`
+- **C.** `undefined`
+- **D.** The promise will remain pending
+
+::: details Answer
+`B` — `{ status: 'network error' }`
+:::
+
+---
+
+## Q9 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following JavaScript code.
+
+```js
+async function fetchData() {
+  try {
+    const response = await fetch('https://api.example.com/data');
+    if (!response.ok) throw new Error('HTTP error');
+    const data = response.json();
+    return data;
+  } catch (error) {
+    if (error.name === 'TypeError') {
+      return { status: 'network error' };
+    }
+    return { status: 'http error' };
+  }
+}
+```
+
+When the function is called, what will be returned if the request gives a `200 OK`?
+
+- **A.** `{ status: 'http error' }`
+- **B.** `{ status: 'network error' }`
+- **C.** `JSON data`
+- **D.** The promise will remain pending
+
+::: details Answer
+`D` — The promise will remain pending
+:::
+
+---
+
+## Q10 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Consider the following Flask application (`server.py`) and an HTML file named `index.html`:
+
+`server.py`
+
+```python
+from flask import Flask
+import time
+
+app = Flask(__name__)
+
+@app.route("/api/slow1")
+def slow_api_1():
+    time.sleep(15)
+    return "Response from Slow API 1", 200, {'Access-Control-Allow-Origin': '*'}
+
+@app.route("/api/slow2")
+def slow_api_2():
+    time.sleep(25)
+    return "Response from Slow API 2", 200, {'Access-Control-Allow-Origin': '*'}
+
+if __name__ == "__main__":
+    app.run(threaded=False)
+```
+
+`index.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Flask Fetch Example</title>
+</head>
+<body>
+  <h1>Fetching API Data...</h1>
+
+  <script>
+    fetch("http://127.0.0.1:5000/api/slow1")
+      .then(res => res.json())
+      .then(data => console.log("API 1 Response:", data));
+
+    fetch("http://127.0.0.1:5000/api/slow2")
+      .then(res => res.json())
+      .then(data => console.log("API 2 Response:", data));
+  </script>
+</body>
+</html>
+```
+
+If you open `index.html` in a browser, approximately how long will it take for the second fetch call (`http://127.0.0.1:5000/api/slow2`) to complete and log the data to the console?
+
+- **A.** `15 seconds`
+- **B.** `25 seconds`
+- **C.** `10 seconds`
+- **D.** `40 seconds`
+
+::: details Answer
+`D` — `40 seconds`
+:::
+
+---
+
+## Q11 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following are advantages of using GraphQL over REST?
+
+- **A.** It allows clients to fetch only the required fields, reducing over-fetching.
+- **B.** It replaces the need for authentication mechanisms.
+- **C.** It improves database performance automatically.
+- **D.** It enforces a strict API response format.
+
+::: details Answer
+`A`
+:::

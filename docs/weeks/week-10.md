@@ -76,3 +76,86 @@ A team builds an internal warehouse dashboard where multiple managers, each on a
 ::: details Answer
 `D`
 :::
+
+---
+
+## Q5 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+Which statements about webhooks are correct?
+
+- **A.** They enable real-time data delivery
+- **B.** They use HTTP POST requests typically
+- **C.** They're designed for server-to-server communication
+- **D.** They require polling from the client
+
+::: details Answer
+`A, B, C`
+:::
+
+---
+
+## Q6 <Badge type="info" text="End Term · 31 Aug 2025" />
+
+A popular e-commerce platform needs to notify multiple third-party services (inventory management, email marketing, analytics) whenever a customer places an order. The development team is considering different approaches to handle these notifications.
+
+Scenario: When an order is placed, the system needs to:
+- Update inventory levels in an external warehouse system
+- Send a welcome email through a third-party email service
+- Log analytics data to an external tracking service
+- Update customer loyalty points in a CRM system
+
+Which of the following statements about using webhooks for this scenario is MOST accurate?
+
+- **A.** Webhooks are not suitable for this use case because they require the e-commerce platform to continuously poll each third-party service to check if they're ready to receive data, which would create unnecessary network overhead.
+- **B.** Webhooks should be avoided in this scenario because they operate synchronously, meaning the customer's order placement would be delayed until all third-party services have successfully processed their notifications.
+- **C.** Webhooks provide an ideal solution as they allow the e-commerce platform to push real-time notifications to all subscribed third-party services immediately when an order is placed, eliminating the need for these services to repeatedly poll for updates.
+- **D.** Webhooks are primarily designed for read-only operations and cannot handle complex data payloads like order information, making them unsuitable for e-commerce transaction notifications.
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q7 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which of the following is a key difference between WebSockets and Server-Sent Events (SSE)?
+
+- **A.** SSE allows bidirectional communication, while WebSockets only allow server-to-client communication.
+- **B.** WebSockets maintain a persistent connection, while SSE creates a new connection for each message.
+- **C.** SSE works over HTTP and only supports server-to-client communication, whereas WebSockets provide full-duplex communication.
+- **D.** WebSockets require an HTTP request for every message sent.
+
+::: details Answer
+`C`
+:::
+
+---
+
+## Q8 <Badge type="info" text="End Term · 13 Apr 2025" />
+
+Which HTTP method is typically used for sending webhook notifications?
+
+- **A.** `GET`
+- **B.** `POST`
+- **C.** `DELETE`
+- **D.** `PATCH`
+
+::: details Answer
+`B` — `POST`
+:::
+
+---
+
+## Q9 <Badge type="info" text="End Term · 22 Dec 2024" />
+
+Which of the following is true regarding long polling?
+
+- **A.** Long polling opens multiple connections between the client and the server, and the server continuously sends updates to the client in real-time.
+- **B.** Long polling involves the client repeatedly sending requests at fixed intervals to the server to check for updates, regardless of whether new data is available.
+- **C.** Long polling allows the client to make a single request to the server, where the server holds the connection open until new data is available and then sends the response.
+- **D.** Long polling uses WebSockets to maintain a persistent, bidirectional connection between the client and the server.
+
+::: details Answer
+`C`
+:::

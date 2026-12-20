@@ -10,9 +10,9 @@ All code snippets from the papers are provided as copyable code blocks so you ca
 
 ## Papers Added So Far
 
-- **Quiz 1:** 15 Mar 2026, 16 Jul 2026, 15 Nov 2026
-- **Quiz 2:** 03 Aug 2025, 06 Apr 2026, 14 Aug 2026
-- **End Term:** 18 Dec 2025, 06 May 2026, 13 Sep 2026
+- **Quiz 1:** 23 Feb 2025, 13 Jul 2025, 26 Oct 2025, 15 Mar 2026, 16 Jul 2026, 15 Nov 2026
+- **Quiz 2:** 04 Aug 2024, 01 Dec 2024, 16 Mar 2025, 03 Aug 2025, 06 Apr 2026, 14 Aug 2026
+- **End Term:** 22 Dec 2024, 13 Apr 2025, 31 Aug 2025, 18 Dec 2025, 06 May 2026, 13 Sep 2026
 
 ## Local Development
 
