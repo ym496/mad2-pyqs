@@ -10,7 +10,7 @@ const { Layout } = DefaultTheme
       <div class="sidebar-maintainer">
         <a
           class="sidebar-maintainer-link"
-          href="https://github.com/ym496"
+          href="https://ym496.github.io/"
           target="_blank"
           rel="noreferrer"
         >
